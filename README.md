@@ -48,10 +48,13 @@ Sources: Reuters, AP, BBC, CNN, Al Jazeera, European Council, UN News.
 
 ## How it works
 
-`main.py` (Python 3, Pillow only, standard library otherwise) draws the
-front page from scratch — masthead, hero panel, story cards, motifs and
-footer — and writes `entry.png`. No network, no clock, no randomness:
-two runs write byte-identical output.
+`main.py` (Python 3, standard library only — no Pillow, no font files, no
+network) draws the front page from scratch — masthead, hero panel, story
+cards, motifs and footer — and writes `entry.png`. The type is a bitmap
+font rendered from Liberation Sans in the build session and embedded in
+the program as data; a pixel buffer is rasterised by hand and written out
+as a PNG. No network, no clock, no randomness: two runs write
+byte-identical output.
 
 ```sh
 python3 main.py            # writes entry.png (1024×1024, < 1 MiB)
